@@ -1,26 +1,42 @@
+import pytest
+
 from main import bubble_sort, sum_of_squares
 
 
-def test_bubble_sort_sorts_list():
-    assert bubble_sort([5, 1, 4, 2, 8]) == [1, 2, 4, 5, 8]
+@pytest.mark.parametrize(
+    ("numbers", "expected"),
+    [
+        ([3, 1, 2], [1, 2, 3]),
+        ([1, 2, 3], [1, 2, 3]),
+        ([3, 2, 1], [1, 2, 3]),
+        ([2, 2, 1], [1, 2, 2]),
+        ([], []),
+    ],
+)
+def test_bubble_sort(numbers, expected):
+    assert bubble_sort(numbers) == expected
 
 
-def test_bubble_sort_handles_empty_list():
-    assert bubble_sort([]) == []
+def test_bubble_sort_accepts_iterables():
+    assert bubble_sort((3, 1, 2)) == [1, 2, 3]
 
 
-def test_bubble_sort_does_not_mutate_input():
+def test_bubble_sort_does_not_modify_original_list():
     numbers = [3, 1, 2]
 
-    result = bubble_sort(numbers)
+    bubble_sort(numbers)
 
-    assert result == [1, 2, 3]
     assert numbers == [3, 1, 2]
 
 
-def test_sum_of_squares():
-    assert sum_of_squares([1, 2, 3]) == 14
-
-
-def test_sum_of_squares_empty_list():
-    assert sum_of_squares([]) == 0
+@pytest.mark.parametrize(
+    ("numbers", "expected"),
+    [
+        ([1, 2, 3], 14),
+        ([0], 0),
+        ([], 0),
+        ([2, -2], 8),
+    ],
+)
+def test_sum_of_squares(numbers, expected):
+    assert sum_of_squares(numbers) == expected
